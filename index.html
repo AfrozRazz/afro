@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEEE IAS SB CEK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        :root {
+            --primary-color: #00BFB2; /* Vibrant Teal */
+            --secondary-color: #798C8A;
+            --accent-color: #F0F5F2; /* Light Gray Background */
+            --dark-color: #2D3748; /* Dark text color */
+            --white-color: #FFFFFF; /* White for cards */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition-speed: 0.3s;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        section {
+            padding: 80px 5%;
+            min-height: calc(100vh - 120px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            width: 100%;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: var(--white-color);
+            box-shadow: 0 4px 6px var(--shadow-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color var(--transition-speed);
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--dark-color);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color var(--transition-speed);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed) ease-in-out;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://placehold.co/1920x1080/00BFB2/FFFFFF?text=IEEE+IAS') no-repeat center center/cover;
+            color: var(--white-color);
+            text-align: center;
+            padding-top: 100px; /* Offset for fixed nav bar */
+            min-height: 100vh;
+        }
+
+        .hero-content {
+            padding: 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(2rem, 5vw, 4rem);
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            max-width: 800px;
+            margin: 0 auto;
+            color: var(--white-color);
+        }
+
+        /* Card Layouts */
+        .grid-container {
+            display: grid;
+            gap: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+
+        .card {
+            background-color: var(--white-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 16px var(--shadow-color);
+            padding: 2rem;
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--primary-color);
+        }
+
+        .event-card {
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .event-card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+        }
+
+        .event-card .status {
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            display: inline-block;
+        }
+
+        .status.past {
+            background-color: #E2E8F0;
+            color: #718096;
+        }
+
+        .status.upcoming {
+            background-color: #B5EAD7;
+            color: #2F855A;
+        }
+
+        /* Contact Section */
+        #contact {
+            text-align: center;
+            min-height: 50vh;
+        }
+
+        .contact-info p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            color: var(--dark-color);
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color var(--transition-speed);
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: var(--white-color);
+            text-align: center;
+            padding: 1.5rem 5%;
+        }
+
+        /* Mouse effect */
+        .mouse-trail {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0);
+            animation: trailFadeOut 1s forwards;
+            z-index: 999;
+        }
+
+        @keyframes trailFadeOut {
+            from {
+                opacity: 0.8;
+                transform: scale(1.5);
+            }
+            to {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+        }
+
+        /* Modal/Popup styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: none; /* Hidden by default */
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+        
+        .modal-content {
+            background-color: var(--white-color);
+            color: var(--dark-color);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 16px 32px var(--shadow-color);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            transform: scale(0.95);
+            animation: modalFadeIn 0.3s forwards;
+            border: 2px solid var(--primary-color);
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: color var(--transition-speed);
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Mouse Trail Elements -->
+    <div class="mouse-trail-container"></div>
+
+    <!-- Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <div class="container">
+                <a href="#home" class="logo-text">IEEE IAS SB CEK</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#execom">Execom Members</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Home Section -->
+    <section id="home">
+        <div class="hero-content">
+            <h1>Welcome to the IEEE IAS Student Chapter</h1>
+            <p>Empowering students to innovate and drive progress in the fields of industry applications.</p>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <p>
+                The IEEE IAS Student Chapter at College of Engineering Karunagappally (CEK) is a vibrant community dedicated to fostering a deeper understanding of industrial applications, safety, and technology. We provide a platform for students to engage in hands-on projects, workshops, and technical discussions, bridging the gap between academic knowledge and real-world industrial challenges. Our chapter aims to inspire future engineers and leaders by nurturing a culture of innovation and collaboration.
+            </p>
+            <p>
+                The IEEE Industry Applications Society (IAS) is a global organization focused on the advancement of the theory and practice of electrical and electronic engineering in the development, application, and operation of industrial systems. As a student chapter, we align with the global mission of IAS, focusing on areas such as sustainable energy systems, commercial and residential power, and industrial process control. We are part of a worldwide network committed to shaping the future of industrial technology.
+            </p>
+        </div>
+    </section>
+
+    <!-- Execom Members Section -->
+    <section id="execom" class="container">
+        <h2>Execom Members</h2>
+        <div class="grid-container">
+            <!-- 5 Execom Member Placeholders -->
+            <div class="card">
+                <img src="https://placehold.co/100x100/A0B9C9/00BFB2?text=Person" alt="Member Photo" class="card-photo">
+                <h3 style="color: var(--dark-color);">Jane Doe</h3>
+                <p><strong>Position:</strong> Chair</p>
+                <p><strong>Contact:</strong> jane.doe@example.com</p>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/100x100/A0B9C9/00BFB2?text=Person" alt="Member Photo" class="card-photo">
+                <h3 style="color: var(--dark-color);">John Smith</h3>
+                <p><strong>Position:</strong> Vice-Chair</p>
+                <p><strong>Contact:</strong> john.smith@example.com</p>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/100x100/A0B9C9/00BFB2?text=Person" alt="Member Photo" class="card-photo">
+                <h3 style="color: var(--dark-color);">Aisha Khan</h3>
+                <p><strong>Position:</strong> Secretary</p>
+                <p><strong>Contact:</strong> aisha.k@example.com</p>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/100x100/A0B9C9/00BFB2?text=Person" alt="Member Photo" class="card-photo">
+                <h3 style="color: var(--dark-color);">Mark Lee</h3>
+                <p><strong>Position:</strong> Treasurer</p>
+                <p><strong>Contact:</strong> mark.l@example.com</p>
+            </div>
+            <div class="card">
+                <img src="https://placehold.co/100x100/A0B9C9/00BFB2?text=Person" alt="Member Photo" class="card-photo">
+                <h3 style="color: var(--dark-color);">Priya Sharma</h3>
+                <p><strong>Position:</strong> Webmaster</p>
+                <p><strong>Contact:</strong> priya.s@example.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="container">
+        <h2>Activities & Events</h2>
+        <div class="grid-container">
+            <!-- Minimum 4 Event Placeholders with data attributes for the popup -->
+            <div class="card event-card" 
+                 data-title="Industrial Automation Workshop" 
+                 data-description="A hands-on workshop on the fundamentals of PLC programming and industrial automation systems." 
+                 data-status="Upcoming" 
+                 data-image="https://placehold.co/600x400/D0D0D0/333333?text=Workshop+Photo">
+                <img src="https://placehold.co/600x400/D0D0D0/333333?text=Workshop+Photo" alt="Event Photo" class="event-card-image">
+                <h3 style="color: var(--dark-color);">Industrial Automation Workshop</h3>
+                <p class="status upcoming">Upcoming</p>
+                <p style="color: var(--dark-color);">A hands-on workshop on the fundamentals of PLC programming...</p>
+            </div>
+            <div class="card event-card"
+                 data-title="Seminar on Sustainable Energy"
+                 data-description="A seminar by industry experts discussing the latest trends in sustainable energy and its applications."
+                 data-status="Past"
+                 data-image="https://placehold.co/600x400/D0D0D0/333333?text=Seminar+Photo">
+                <img src="https://placehold.co/600x400/D0D0D0/333333?text=Seminar+Photo" alt="Event Photo" class="event-card-image">
+                <h3 style="color: var(--dark-color);">Seminar on Sustainable Energy</h3>
+                <p class="status past">Past</p>
+                <p style="color: var(--dark-color);">A seminar by industry experts discussing the latest trends...</p>
+            </div>
+            <div class="card event-card"
+                 data-title="Annual Project Showcase"
+                 data-description="Our annual event showcasing innovative projects developed by student members throughout the year."
+                 data-status="Past"
+                 data-image="https://placehold.co/600x400/D0D0D0/333333?text=Project+Expo+Photo">
+                <img src="https://placehold.co/600x400/D0D0D0/333333?text=Project+Expo+Photo" alt="Event Photo" class="event-card-image">
+                <h3 style="color: var(--dark-color);">Annual Project Showcase</h3>
+                <p class="status past">Past</p>
+                <p style="color: var(--dark-color);">Our annual event showcasing innovative projects developed...</p>
+            </div>
+            <div class="card event-card"
+                 data-title="Guest Lecture on IoT"
+                 data-description="A special session with an industry guest lecturer on the role of IoT in modern industrial settings."
+                 data-status="Past"
+                 data-image="https://placehold.co/600x400/D0D0D0/333333?text=Guest+Lecture+Photo">
+                <img src="https://placehold.co/600x400/D0D0D0/333333?text=Guest+Lecture+Photo" alt="Event Photo" class="event-card-image">
+                <h3 style="color: var(--dark-color);">Guest Lecture on IoT</h3>
+                <p class="status past">Past</p>
+                <p style="color: var(--dark-color);">A special session with an industry guest lecturer...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="container">
+        <h2>Achievements</h2>
+        <div class="grid-container">
+            <!-- Minimum 4 Achievement Placeholders -->
+            <div class="card event-card">
+                <h3 style="color: var(--dark-color);">IEEE IAS Chapter of the Year</h3>
+                <p><strong>Date:</strong> 2024</p>
+                <p>Awarded for outstanding performance in chapter management, member engagement, and technical activities.</p>
+            </div>
+            <div class="card event-card">
+                <h3 style="color: var(--dark-color);">Best Student Project Award</h3>
+                <p><strong>Date:</strong> 2023</p>
+                <p>Our project on Smart Grid Automation secured the top prize at the regional competition.</p>
+            </div>
+            <div class="card event-card">
+                <h3 style="color: var(--dark-color);">Robotics Challenge Runners-Up</h3>
+                <p><strong>Date:</strong> 2023</p>
+                <p>Our team performed exceptionally well in the national robotics challenge, finishing second among all participants.</p>
+            </div>
+            <div class="card event-card">
+                <h3 style="color: var(--dark-color);">Grant for Research Project</h3>
+                <p><strong>Date:</strong> 2022</p>
+                <p>Received a significant grant from IEEE HQ to fund our research into sustainable energy solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container contact-info">
+            <h2>Contact Us</h2>
+            <p><strong>Society Email:</strong> <a href="mailto:ias@ieeesbcek.org">ias@ieeesbcek.org</a></p>
+            <p><strong>Contact Number:</strong> +91 98765 43210</p>
+            <p><strong>Location:</strong> College of Engineering Karunagappally, Kollam, Kerala, India</p>
+            <p><strong>Connect with us:</strong></p>
+            <!-- Placeholder for social media links -->
+            <a href="#" class="social-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin" style="color: var(--dark-color);"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/></svg>
+            </a>
+            <a href="#" class="social-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-instagram" style="color: var(--dark-color);"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 IEEE IAS SB CEK. All Rights Reserved.</p>
+    </footer>
+
+    <!-- Event Detail Modal -->
+    <div id="event-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <img id="modal-image" class="event-card-image" src="" alt="Event Photo">
+            <h3 id="modal-title"></h3>
+            <p id="modal-status" class="status"></p>
+            <p id="modal-description"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+
+            // Change navbar style on scroll
+            const navbar = document.querySelector('.navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mouse trail effect
+            const container = document.querySelector('.mouse-trail-container');
+            window.addEventListener('mousemove', (e) => {
+                const trail = document.createElement('div');
+                trail.className = 'mouse-trail';
+                container.appendChild(trail);
+                trail.style.left = `${e.clientX}px`;
+                trail.style.top = `${e.clientY}px`;
+                setTimeout(() => {
+                    trail.remove();
+                }, 1000);
+            });
+
+            // Modal functionality
+            const modal = document.getElementById('event-modal');
+            const modalCloseBtn = document.querySelector('.modal-close');
+            const eventCards = document.querySelectorAll('.event-card');
+            
+            eventCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const title = card.getAttribute('data-title');
+                    const description = card.getAttribute('data-description');
+                    const status = card.getAttribute('data-status');
+                    const image = card.getAttribute('data-image');
+
+                    document.getElementById('modal-title').textContent = title;
+                    document.getElementById('modal-description').textContent = description;
+                    
+                    const modalStatus = document.getElementById('modal-status');
+                    modalStatus.textContent = status;
+                    modalStatus.className = 'status ' + status.toLowerCase(); // Set class for styling
+                    
+                    document.getElementById('modal-image').src = image;
+
+                    modal.style.display = 'flex';
+                });
+            });
+
+            modalCloseBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+
+            // Close modal when clicking outside the content
+            window.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
